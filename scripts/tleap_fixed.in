@@ -1,0 +1,20 @@
+source leaprc.gaff2
+source leaprc.water.tip3p
+
+# Load molecule with atom types and charges from mol2
+MOL = loadmol2 final.mol2
+loadamberparams final.frcmod
+
+# Check for issues
+check MOL
+
+# Add solvent
+solvatebox MOL TIP3PBOX 15.0
+
+# Set periodic boundary conditions  
+setbox MOL vdw
+
+# Save files
+saveamberparm MOL molecule_wat.prmtop molecule_init0.rst7
+
+quit
